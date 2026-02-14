@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* ---- Base ---- */
+body {
+  background: transparent !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---- Dock magnification ---- */
+.dock-item {
+  @apply flex flex-col items-center cursor-pointer relative;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock-item .icon-wrap {
+  @apply flex items-center justify-center rounded-xl;
+  width: 48px;
+  height: 48px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock-item .icon-wrap img {
+  @apply rounded-lg;
+  width: 42px;
+  height: 42px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Hover — big */
+.dock-item:hover .icon-wrap {
+  width: 68px;
+  height: 68px;
+}
+.dock-item:hover .icon-wrap img {
+  width: 62px;
+  height: 62px;
+}
+
+/* Neighbors */
+.dock-item.neighbor-1 .icon-wrap {
+  width: 58px;
+  height: 58px;
+}
+.dock-item.neighbor-1 .icon-wrap img {
+  width: 52px;
+  height: 52px;
+}
+
+.dock-item.neighbor-2 .icon-wrap {
+  width: 52px;
+  height: 52px;
+}
+.dock-item.neighbor-2 .icon-wrap img {
+  width: 46px;
+  height: 46px;
+}
+
+/* Tooltip */
+.dock-item .dock-tooltip {
+  @apply absolute bottom-full mb-2 left-1/2 -translate-x-1/2
+         bg-base-200/90 backdrop-blur-md text-base-content
+         px-3 py-1 rounded-lg text-xs whitespace-nowrap
+         opacity-0 pointer-events-none border border-base-content/10
+         shadow-lg scale-90;
+  transition: all 0.15s ease;
+}
+.dock-item:hover .dock-tooltip {
+  @apply opacity-100 scale-100;
+}
+
+/* Active dot */
+.dock-item .dot {
+  @apply w-1 h-1 rounded-full bg-primary mt-1 opacity-0;
+  transition: opacity 0.2s;
+}
+.dock-item.active .dot {
+  @apply opacity-100;
+}
+
+/* Bounce on click */
+.dock-item.bouncing .icon-wrap {
+  animation: dock-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dock-bounce {
+  0%, 100% { transform: translateY(0); }
+  30%  { transform: translateY(-22px); }
+  50%  { transform: translateY(-10px); }
+  70%  { transform: translateY(-16px); }
+}
+
+/* Separator */
+.dock-sep {
+  @apply w-px h-9 bg-base-content/20 mx-1 self-center;
+}
+
+/* Add button */
+.dock-add {
+  @apply flex items-center justify-center cursor-pointer;
+}
+.dock-add .icon-wrap {
+  @apply flex items-center justify-center w-12 h-12 rounded-xl
+         border-2 border-dashed border-base-content/20;
+  transition: all 0.2s ease;
+}
+.dock-add:hover .icon-wrap {
+  @apply border-base-content/40 bg-base-content/5;
+}
+.dock-add .plus {
+  @apply text-2xl text-base-content/40 leading-none;
+  transition: color 0.2s ease;
+}
+.dock-add:hover .plus {
+  @apply text-base-content/70;
+}
+
+/* Drag */
+.dock-item.dragging { @apply opacity-40; }
+
+/* Dock hover expand gap */
+.dock:hover { gap: 0.5rem; }
